@@ -9,6 +9,7 @@
    - Textos y mensajes de error: js/i18n/locales/
    - Reglas de validación (lógica pura y probada): ./validation.js
    - Destino del envío: js/config.js
+   - Autollenado con IA: ./ai-assist.js (la IA sugiere, el cliente decide)
    ========================================================== */
 import { PROJECT_TYPES, FEATURES, BUDGETS, TIMELINES } from "../data/wizard-options.js";
 import { CONFIG } from "../config.js";
@@ -16,6 +17,8 @@ import { t, getLanguage, onLanguageChange } from "../i18n/index.js";
 import { icon, renderIcons } from "./icons.js";
 import { escapeHTML } from "./utils.js";
 import { validateStep, createFolio } from "./validation.js";
+import { initAiAssist } from "./ai-assist.js";
+import { compareWithFinal } from "../ai/suggestion.js";
 
 const TOTAL_STEPS = 4;
 const SUCCESS = "success";
@@ -48,6 +51,7 @@ export function initWizard() {
   let submitted = false;
   let lastFocused = null;
   let successName = "";
+  let aiSuggestion = null; // última sugerencia aplicada (se envía para medir qué aceptó el cliente)
 
   /* ---------- Render de opciones (los textos se traducen con data-i18n) ---------- */
   wizard.querySelector("#project-types").innerHTML = PROJECT_TYPES.map(
@@ -135,6 +139,64 @@ export function initWizard() {
     const name = e.target.name;
     if (name) setError(name, null);
     if (name === "description") descriptionCount.textContent = description.value.length;
+
+    // Si el cliente cambia un campo que llenó la IA, ese campo ya es decisión suya: pierde la marca.
+    // (Los cambios por código, como applySuggestion, no disparan "input".)
+    if (name === "projectType") form.querySelectorAll(".option-card.is-ai").forEach((el) => el.classList.remove("is-ai"));
+    else e.target.closest(".is-ai")?.classList.remove("is-ai");
+  });
+
+  /* ---------- Sugerencia de la IA ---------- */
+  const optionInput = (name, value) => form.querySelector(`input[name="${name}"][value="${CSS.escape(value)}"]`);
+
+  /** Quita las marcas "IA". Con `uncheck`, desmarca las funcionalidades que puso la IA y el cliente no tocó. */
+  function clearAiMarks({ uncheck = false } = {}) {
+    form.querySelectorAll(".is-ai").forEach((el) => {
+      if (uncheck && el.matches(".chip")) el.querySelector("input").checked = false;
+      el.classList.remove("is-ai");
+    });
+  }
+
+  /**
+   * Aplica una sugerencia YA VALIDADA (sanitizeSuggestion): marca el radio, las casillas
+   * y el plazo, y agrega `is-ai` a su contenedor para que el cliente vea qué revisar.
+   * Solo agrega: no borra lo que el cliente ya eligió a mano.
+   */
+  function applySuggestion(suggestion) {
+    // Una sugerencia nueva reemplaza a la anterior
+    clearAiMarks({ uncheck: true });
+
+    const radio = suggestion.projectType && optionInput("projectType", suggestion.projectType);
+    if (radio) {
+      radio.checked = true;
+      radio.closest(".option-card").classList.add("is-ai");
+      setError("projectType", null);
+    }
+
+    suggestion.features.forEach((id) => {
+      const box = optionInput("features", id);
+      if (!box) return;
+      box.checked = true;
+      box.closest(".chip").classList.add("is-ai");
+    });
+    if (suggestion.features.length) setError("features", null);
+
+    if (suggestion.timeline) {
+      form.elements.timeline.value = suggestion.timeline;
+      form.elements.timeline.closest(".field").classList.add("is-ai");
+    }
+
+    aiSuggestion = {
+      projectType: suggestion.projectType,
+      features: [...suggestion.features],
+      timeline: suggestion.timeline,
+    };
+  }
+
+  const aiAssist = initAiAssist({
+    root: wizard.querySelector("#ai-assist"),
+    textarea: description,
+    onSuggestion: applySuggestion,
   });
 
   /* ---------- Resumen (Paso 4) ---------- */
@@ -252,6 +314,10 @@ export function initWizard() {
       company: d.company,
       email: d.email,
       phone: d.phone,
+      // Qué sugirió la IA y qué hizo el cliente con eso (null si no usó la IA).
+      // Permite medir en producción la utilidad real de las sugerencias.
+      aiSuggestion,
+      aiReview: compareWithFinal(aiSuggestion, d),
       createdAt: new Date().toISOString(),
     };
   }
@@ -299,6 +365,9 @@ export function initWizard() {
       el.dataset.errorKey = "";
     });
     form.querySelectorAll(".has-error").forEach((el) => el.classList.remove("has-error"));
+    clearAiMarks();
+    aiSuggestion = null;
+    aiAssist.reset();
     submitted = false;
   }
 

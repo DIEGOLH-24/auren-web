@@ -19,11 +19,12 @@ describe("validateStep", () => {
     }
   });
 
-  test("step 1 requires a project type and a description of at least 10 characters", () => {
+  test("step 1 requires a description of at least 10 characters and a project type", () => {
     const result = validateStep(1, { projectType: "", description: "short" });
     assert.equal(result.isValid, false);
     assert.deepEqual(result.errors, { projectType: "projectType", description: "description" });
-    assert.equal(result.firstInvalid, "projectType");
+    // The description comes first on screen, so it gets the focus first
+    assert.equal(result.firstInvalid, "description");
   });
 
   test("step 1 ignores surrounding whitespace when measuring the description", () => {

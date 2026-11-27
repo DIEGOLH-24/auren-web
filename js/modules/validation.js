@@ -17,9 +17,10 @@ export const isValidEmail = (email = "") => EMAIL_RE.test(email.trim());
 export const isValidPhone = (phone = "") => /^\d{10,13}$/.test(phone.replace(/[\s()+-]/g, ""));
 
 const RULES = {
+  // El orden de las claves = orden en pantalla (el foco va al primer campo con error)
   1: (d) => ({
-    projectType: d.projectType ? null : "projectType",
     description: (d.description ?? "").trim().length >= MIN_DESCRIPTION_LENGTH ? null : "description",
+    projectType: d.projectType ? null : "projectType",
   }),
   2: (d) => ({
     features: d.features?.length ? null : "features",

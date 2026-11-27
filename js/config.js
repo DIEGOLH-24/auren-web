@@ -9,6 +9,13 @@ export const CONFIG = {
    */
   FORM_ENDPOINT: "",
 
+  /*
+   * Función de servidor que sugiere opciones con IA (api/cotizar.js en Vercel).
+   * La API key de Gemini vive SOLO en el servidor, nunca aquí.
+   * Si se deja vacío, el bloque "Llenar el asistente con IA" se oculta.
+   */
+  AI_ENDPOINT: "/api/cotizar",
+
   /* Correo que se muestra si ocurre un error al enviar */
   CONTACT_EMAIL: "contacto@auren.dev",
 

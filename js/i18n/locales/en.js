@@ -107,8 +107,27 @@ export default {
       title: "Let's talk about your project",
       subtitle: "To get started, tell us what kind of solution you need.",
       typeLabel: "Project type",
-      descLabel: "Describe your idea or needs",
+      descLabel: "Tell us your idea in your own words",
       descPlaceholder: "e.g. I want a website for my restaurant with a menu, bookings and online orders...",
+    },
+    ai: {
+      button: "Fill in the form with AI",
+      privacy: "Your description is processed with Google Gemini to suggest options. Don't include personal data.",
+      loading: "Analyzing your idea…",
+      success: "Done: we filled in {fields}. Review and fix anything you need before continuing.",
+      fields: {
+        type: "the project type",
+        featuresOne: "1 feature",
+        featuresMany: "{n} features",
+        timeline: "the timeline",
+      },
+      empty: "We couldn't infer any options from that description. Add more details or choose the options yourself.",
+      errors: {
+        tooShort: "Write at least 10 characters so the AI can help you.",
+        tooLong: "The description can't be longer than 500 characters.",
+        rateLimited: "Too many requests in a row. Wait a minute and try again.",
+        unavailable: "The AI isn't available right now. You can fill in the form yourself.",
+      },
     },
     step2: {
       title: "Which features do you need?",

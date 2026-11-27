@@ -764,25 +764,10 @@
                 Para comenzar, cuéntanos qué tipo de solución necesitas.
               </p>
 
-              <p class="field__label" id="project-type-label">
-                <span data-i18n="wizard.step1.typeLabel">Tipo de proyecto</span>
-                <span class="req">*</span>
-              </p>
-              <div
-                class="option-grid"
-                id="project-types"
-                role="radiogroup"
-                aria-labelledby="project-type-label"
-              ></div>
-              <p
-                class="field__error"
-                data-error-for="projectType"
-                role="alert"
-              ></p>
-
+              <!-- La descripción va primero: con ella la IA puede llenar el resto -->
               <label class="field__label" for="description"
                 ><span data-i18n="wizard.step1.descLabel"
-                  >Describe tu idea o necesidades</span
+                  >Cuéntanos tu idea con tus palabras</span
                 >
                 <span class="req">*</span></label
               >
@@ -802,6 +787,35 @@
               <p
                 class="field__error"
                 data-error-for="description"
+                role="alert"
+              ></p>
+
+              <!-- Autollenado con IA (js/modules/ai-assist.js). Oculto si CONFIG.AI_ENDPOINT está vacío -->
+              <div class="ai-assist" id="ai-assist" hidden>
+                <button type="button" class="btn-ai" data-ai-button>
+                  <i data-icon="sparkles"></i>
+                  <span data-i18n="wizard.ai.button">Llenar el asistente con IA</span>
+                </button>
+                <p class="ai-assist__status" data-ai-status role="status"></p>
+                <p class="ai-assist__note" data-i18n="wizard.ai.privacy">
+                  Tu descripción se procesa con Google Gemini para sugerir
+                  opciones. No incluyas datos personales.
+                </p>
+              </div>
+
+              <p class="field__label" id="project-type-label">
+                <span data-i18n="wizard.step1.typeLabel">Tipo de proyecto</span>
+                <span class="req">*</span>
+              </p>
+              <div
+                class="option-grid"
+                id="project-types"
+                role="radiogroup"
+                aria-labelledby="project-type-label"
+              ></div>
+              <p
+                class="field__error"
+                data-error-for="projectType"
                 role="alert"
               ></p>
             </fieldset>

@@ -72,7 +72,8 @@ test.describe("Quote wizard", () => {
 
     // 1. Project
     await wizard.locator("label.option-card").filter({ hasText: "Sistema web a medida" }).click();
-    await wizard.getByLabel(/Describe tu idea/).fill("Sistema de pedidos para mi restaurante con menú digital.");
+    // By role, not by label: the "Otro" card also says "Cuéntanos tu idea"
+    await wizard.getByRole("textbox", { name: /Cuéntanos tu idea/ }).fill("Sistema de pedidos para mi restaurante con menú digital.");
     await next.click();
 
     // 2. Details

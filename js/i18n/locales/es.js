@@ -107,8 +107,27 @@ export default {
       title: "Hablemos de tu proyecto",
       subtitle: "Para comenzar, cuéntanos qué tipo de solución necesitas.",
       typeLabel: "Tipo de proyecto",
-      descLabel: "Describe tu idea o necesidades",
+      descLabel: "Cuéntanos tu idea con tus palabras",
       descPlaceholder: "Ej. Quiero una página para mi restaurante con menú, reservas y pedidos en línea...",
+    },
+    ai: {
+      button: "Llenar el asistente con IA",
+      privacy: "Tu descripción se procesa con Google Gemini para sugerir opciones. No incluyas datos personales.",
+      loading: "Analizando tu idea…",
+      success: "Listo: llenamos {fields}. Revisa y corrige lo que necesites antes de continuar.",
+      fields: {
+        type: "el tipo de proyecto",
+        featuresOne: "1 funcionalidad",
+        featuresMany: "{n} funcionalidades",
+        timeline: "el plazo",
+      },
+      empty: "No pudimos deducir opciones con esa descripción. Agrega más detalles o elige las opciones a mano.",
+      errors: {
+        tooShort: "Escribe al menos 10 caracteres para que la IA pueda ayudarte.",
+        tooLong: "La descripción no puede pasar de 500 caracteres.",
+        rateLimited: "Hiciste muchas solicitudes seguidas. Espera un minuto e inténtalo de nuevo.",
+        unavailable: "La IA no está disponible en este momento. Puedes llenar el asistente a mano.",
+      },
     },
     step2: {
       title: "¿Qué funcionalidades necesitas?",
