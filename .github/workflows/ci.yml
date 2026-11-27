@@ -1,5 +1,7 @@
-# CI/CD: every push and pull request runs the tests.
-# Pushes to `main` that pass the tests are deployed to GitHub Pages.
+# CI: every push and pull request runs the tests.
+# Deployment is done by Vercel's Git integration (see README → Deploy),
+# not by this workflow. Tests never call the real Gemini API: the API is
+# simulated in both unit and end-to-end tests, so CI needs no secrets.
 name: CI
 
 on:
@@ -45,25 +47,3 @@ jobs:
           name: playwright-report
           path: test-results/
           retention-days: 7
-
-  deploy:
-    name: Deploy to GitHub Pages
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [unit, e2e]
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      # Publish only the site, not tests or tooling
-      - run: mkdir _site && cp -r index.html assets css js _site/
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - id: deployment
-        uses: actions/deploy-pages@v4

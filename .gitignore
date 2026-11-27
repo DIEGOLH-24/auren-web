@@ -3,3 +3,9 @@ test-results/
 playwright-report/
 _site/
 .DS_Store
+
+# Secrets and local Vercel state
+.env
+.env.local
+.env.*.local
+.vercel/

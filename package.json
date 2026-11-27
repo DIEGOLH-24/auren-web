@@ -1,10 +1,11 @@
 {
   "name": "auren-web",
-  "version": "2.0.0",
-  "description": "AUREN marketing site with a bilingual (ES/EN) multi-step quote wizard. Vanilla HTML, CSS and JavaScript (ES modules).",
+  "version": "3.0.0",
+  "description": "AUREN marketing site with a bilingual (ES/EN) quote wizard that an AI (Gemini, via a Vercel function) can pre-fill. Vanilla HTML, CSS and JavaScript (ES modules).",
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "npx vercel dev",
     "start": "serve . -l 4173",
     "test": "node --test \"tests/unit/*.test.js\"",
     "test:e2e": "playwright test",

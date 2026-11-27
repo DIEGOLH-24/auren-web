@@ -1,0 +1,10 @@
+# Not needed in production. Keep js/ and server/: api/cotizar.js imports them.
+.github/
+docs/
+evals/
+tests/
+test-results/
+playwright-report/
+playwright.config.js
+README.md
+README.es.md

@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "devCommand": "npx serve . -l $PORT",
+  "functions": {
+    "api/cotizar.js": { "maxDuration": 15 }
+  }
+}
