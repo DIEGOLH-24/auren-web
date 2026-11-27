@@ -1,0 +1,211 @@
+/* ==========================================================
+   HERO
+   ========================================================== */
+.hero {
+  position: relative;
+  padding-top: calc(var(--header-height) + clamp(2rem, 1rem + 4vw, 4.5rem));
+  padding-bottom: var(--space-6);
+  overflow: hidden;
+}
+
+/* Brillos de fondo */
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hero::before {
+  width: 520px;
+  height: 520px;
+  right: -120px;
+  top: 40px;
+  background: rgba(108, 59, 255, 0.28);
+}
+
+.hero::after {
+  width: 380px;
+  height: 380px;
+  left: -160px;
+  top: 220px;
+  background: rgba(0, 212, 255, 0.08);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.hero__title {
+  font-size: var(--fs-hero);
+  margin-block: var(--space-5) var(--space-5);
+}
+
+.hero__title span {
+  display: inline;
+}
+
+.hero__text {
+  max-width: 34rem;
+  font-size: var(--fs-md);
+  color: var(--color-text-muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+/* ---------- Laptop hecha con CSS ---------- */
+.hero__visual {
+  position: relative;
+  aspect-ratio: 1.18;
+  width: 100%;
+}
+
+.hero__ring {
+  position: absolute;
+  width: 72%;
+  aspect-ratio: 1;
+  right: 2%;
+  top: 2%;
+  border-radius: 50%;
+  padding: 3px;
+  background: conic-gradient(
+    from 200deg,
+    transparent 0deg,
+    #6c3bff 80deg,
+    #c4b5fd 150deg,
+    #6c3bff 220deg,
+    transparent 300deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  filter: drop-shadow(0 0 18px rgba(124, 77, 255, 0.85));
+  animation: ring-spin 18s linear infinite;
+}
+
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.laptop {
+  position: absolute;
+  left: 8%;
+  right: 4%;
+  top: 14%;
+  transform: perspective(1600px) rotateY(-24deg) rotateX(6deg) rotateZ(-1deg);
+  transform-style: preserve-3d;
+  animation: float 7s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+.hero__rock {
+  position: absolute;
+  right: -4%;
+  bottom: 0;
+  width: 70%;
+  height: 22%;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    #252836 0%,
+    #11131b 55%,
+    transparent 75%
+  );
+  filter: blur(2px);
+  z-index: -1;
+}
+
+/* ---------- Franja de beneficios ---------- */
+.features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: var(--space-7);
+  padding: var(--space-5) 0;
+}
+
+.features__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  padding-inline: var(--space-4);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  line-height: 1.35;
+}
+
+.features__item + .features__item {
+  border-left: 1px solid var(--color-border-strong);
+}
+
+.features__icon {
+  width: 28px;
+  height: 28px;
+  color: var(--color-primary-light);
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 960px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero__text {
+    margin-inline: auto;
+  }
+
+  .hero__actions {
+    justify-content: center;
+  }
+
+  .hero__visual {
+    max-width: 560px;
+    margin-inline: auto;
+  }
+
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: var(--space-5);
+  }
+
+  .features__item:nth-child(3) {
+    border-left: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero__actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .features {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .features__item {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--space-2);
+  }
+}
