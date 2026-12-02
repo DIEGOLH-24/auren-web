@@ -93,19 +93,21 @@ npm run eval -- --model gemini-3.1-flash-lite  # compare another model
 npm run eval -- --only es-prompt-injection     # a single case
 ```
 
-Results for `gemini-3.5-flash-lite` (free tier, 4.5 s delay between calls):
+Results for `gemini-3.5-flash-lite` (free tier, 4.5 s delay between calls, December 2026):
 
 | Metric | Result |
 |---|---|
-| Project type accuracy | TODO |
-| Timeline accuracy | TODO |
-| Exact feature match | TODO |
-| Features precision / recall / F1 | TODO |
-| Hallucinated options (discarded) | TODO |
-| Latency p50 / p95 | TODO |
-| Errors | TODO |
+| Project type accuracy | 100% (15/15) |
+| Timeline accuracy | 100% (15/15) |
+| Exact feature match | 93.3% (14/15) |
+| Features precision / recall / F1 | 96.3% / 100% / 98.1% |
+| Hallucinated options (discarded) | 0 |
+| Latency p50 / p95 | 749 ms / 1004 ms |
+| Errors | 0 |
 
-<!-- TODO (Diego): run `npm run eval`, paste the summary above and comment on the failed cases. -->
+The only miss was `en-sales-dashboard`: the model added `users` (logins) to an internal sales dashboard. It is a reasonable inference, but the text never mentions accounts, so it counts as a false positive. The prompt-injection case passed: the model ignored the instruction and classified the real request (a dental clinic site). Full output: `evals/results/`.
+
+<!-- TODO (Diego): comment in your own words what you would change after seeing this miss. -->
 
 ### Limitations and next steps
 
