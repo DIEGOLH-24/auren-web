@@ -219,7 +219,8 @@ With the AI endpoint (runs the Vercel Function locally):
 
 ```bash
 cp .env.example .env.local  # then paste your key: https://aistudio.google.com/apikey
-npm run dev                 # npx vercel dev → http://localhost:3000
+npm run dev:ai              # npx vercel dev → http://localhost:3000
+# Not named "dev": Vercel refuses to start if the `dev` script calls `vercel dev` (recursive invocation).
 ```
 
 > The site uses ES modules, so it must be served over HTTP. Opening `index.html` with a double-click (`file://`) won't work.

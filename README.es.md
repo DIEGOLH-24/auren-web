@@ -6,7 +6,7 @@
 
 1. Abre la carpeta en VS Code.
 2. `npm install` y luego `npm start` → http://localhost:4173 (sitio sin IA).
-3. Con la IA: copia `.env.example` a `.env.local`, pon tu clave de Gemini y corre `npm run dev` → http://localhost:3000
+3. Con la IA: copia `.env.example` a `.env.local`, pon tu clave de Gemini y corre `npm run dev:ai` → http://localhost:3000 (la primera vez te pide vincular el proyecto con Vercel)
 
 ## Tareas comunes
 
