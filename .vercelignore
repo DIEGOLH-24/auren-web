@@ -1,3 +1,9 @@
+# Secrets: never upload local env files (`vercel --prod` uploads the local folder).
+# Use Vercel → Settings → Environment Variables instead.
+.env
+.env.*
+!.env.example
+
 # Not needed in production. Keep js/ and server/: api/cotizar.js imports them.
 .github/
 docs/
